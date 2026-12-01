@@ -2389,6 +2389,15 @@ a.sponsor-card:hover .sponsor-name i{ opacity:1; transform:none; }
 </style>
 
 <script>
+/* Logo-Umschaltung: vom 01.12. bis 24.12. Weihnachtslogo, sonst normales Logo */
+const RMC_LOGO_NORMAL = 'img/RMC20250918-2.png';
+const RMC_LOGO_XMAS   = 'img/RMC-weihnachten.png';   // <- Dateiname des Weihnachtslogos
+const RMC_LOGO = (function(){
+  const d = new Date();
+  return (d.getMonth() === 11 && d.getDate() >= 1 && d.getDate() <= 24) ? RMC_LOGO_XMAS : RMC_LOGO_NORMAL;
+})();
+</script>
+<script>
 document.addEventListener("DOMContentLoaded", function() {
     const today = new Date();
     const month = today.getMonth();
@@ -2422,7 +2431,8 @@ document.addEventListener("DOMContentLoaded", function() {
 
 <nav class="sidebar" id="main-sidebar" aria-label="Hauptnavigation">
   <div class="sidebar-logo">
-    <img src="img/RMC20250918-2.png" alt="Radio Multicraft Logo" />
+    <img src="img/RMC20250918-2.png" alt="Radio Multicraft Logo" onerror="this.onerror=null;this.src=RMC_LOGO_NORMAL;" />
+<script>document.currentScript.previousElementSibling.src=RMC_LOGO;</script>
   </div>
   <div class="sidebar-links-wrapper">
     <div class="sidebar-links">
@@ -2498,7 +2508,7 @@ const songInfoBox=document.querySelector('.song-info');
 const currentShowTitle=document.getElementById("current-show-title");
 const coverImage=document.getElementById('cover-image');
 const coverWrapper=document.querySelector('.cover-wrapper');
-const logoFallback='img/RMC20250918-2.png';
+const logoFallback=RMC_LOGO;
 let lastSongKey='';
 let lastMarqueeText='';
 let coverRequestId=0;
@@ -2519,7 +2529,7 @@ function getStationLogoImage(){
 }
 
 async function buildArtworkWithLogo(coverUrl){
-  if(!coverUrl || coverUrl.includes('RMC20250918-2.png')) return logoFallback;
+  if(!coverUrl || (coverUrl.includes('RMC20250918-2.png') || coverUrl.includes('RMC-weihnachten.png'))) return logoFallback;
   try{
     const logoImg = await getStationLogoImage();
     const coverImg = await new Promise((resolve, reject) => {
@@ -3550,7 +3560,7 @@ jobs:`<div class="jobs-page">
 
 const STARNEWS_FALLBACK = [
   {
-    image: 'img/RMC20250918-2.png',
+    image: RMC_LOGO,
     title: 'Meldungen konnten nicht geladen werden',
     paragraphs: [
       'news.json konnte nicht gefunden oder gelesen werden. Falls du die Seite gerade lokal per Doppelklick testest: das ist normal, das Nachladen von Dateien funktioniert nur über einen echten Webserver (also z.B. direkt auf radiomulticraft.de).'
